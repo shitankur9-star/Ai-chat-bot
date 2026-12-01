@@ -1,6 +1,32 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
-  content: ['./app/**/*.js'],
-  theme: { extend: { colors: { ink: '#16212B', paper: '#F2F4F0', moss: '#2F6F5E', mist: '#DDE3DC', night: '#0F171D' },
-    fontFamily: { sans: ['var(--font-body)', 'system-ui', 'sans-serif'] } } },
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx}',
+    './components/**/*.{js,ts,jsx,tsx}',
+    './styles/**/*.{css,scss}'
+  ],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+        },
+        dark: {
+          bg: '#0f172a',
+          surface: '#1e293b',
+          card: '#182234',
+          border: '#334155'
+        }
+      },
+      animation: {
+        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      }
+    },
+  },
+  plugins: [],
 };

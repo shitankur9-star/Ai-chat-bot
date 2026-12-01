@@ -1,0 +1,25 @@
+{
+  "name": "ai-chatbot-monorepo",
+  "version": "1.0.0",
+  "description": "Full-Stack AI-Powered Real-Time Chatbot with Next.js, Express, Socket.io, and MongoDB",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "start:frontend": "npm --prefix frontend start",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "keywords": [
+    "ai-chatbot",
+    "nextjs",
+    "express",
+    "socketio",
+    "mongodb",
+    "openai",
+    "internship-project"
+  ],
+  "author": "Internship Project",
+  "license": "MIT"
+}

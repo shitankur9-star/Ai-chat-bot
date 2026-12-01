@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "AI Chatbot API Collection",
+    "description": "Postman Collection for Full-Stack AI Chatbot with JWT, Chat, Feedback, and Admin Analytics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/health"
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/auth/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Student Intern\",\n  \"email\": \"intern@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Get Me",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/auth/me",
+        "header": [{ "key": "Authorization", "value": "Bearer {{TOKEN}}" }]
+      }
+    },
+    {
+      "name": "Chat - List Conversations",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/chat/conversations",
+        "header": [{ "key": "Authorization", "value": "Bearer {{TOKEN}}" }]
+      }
+    },
+    {
+      "name": "Chat - Create Conversation",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/chat/conversations",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Internship Project Discussion\",\n  \"category\": \"coding\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Chat - Send Message (REST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/chat/message",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"{{CONVERSATION_ID}}\",\n  \"content\": \"How does Socket.io provide real-time updates?\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Feedback - Submit Rating",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/feedback",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conversationId\": \"{{CONVERSATION_ID}}\",\n  \"messageId\": \"{{MESSAGE_ID}}\",\n  \"rating\": 5,\n  \"tag\": \"helpful\",\n  \"comment\": \"Super fast and accurate response!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Analytics Telemetry",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/admin/analytics",
+        "header": [{ "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }]
+      }
+    }
+  ]
+}
