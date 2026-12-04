@@ -6,11 +6,12 @@ import { useChat } from '@/context/ChatContext';
 import { MessageComponent, TypingIndicator, WelcomeScreen } from './Message';
 import { MessageComposer } from './MessageComposer';
 import { cn } from '@/lib/utils';
+import { MessageComposerRef } from './MessageComposer';
 
 export function ChatArea() {
   const { messages, currentConversation, isLoading, isStreaming, loadMoreMessages, fetchConversations } = useChat();
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<React.RefObject<HTMLDivElement> | null>(null);
+  const composerRef = useRef<MessageComposerRef | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = useCallback(() => {
@@ -74,7 +75,7 @@ export function ChatArea() {
       </div>
 
       <MessageComposer
-        ref={composerRef as React.RefObject<HTMLDivElement>}
+        ref={composerRef}
         disabled={!currentConversation}
       />
     </div>

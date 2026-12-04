@@ -19,6 +19,7 @@ interface ChatContextType extends ChatState {
   addFeedback: (messageId: string, rating: 'positive' | 'negative') => Promise<void>;
   loadMoreMessages: () => Promise<void>;
   clearError: () => void;
+  copyToClipboard: (text: string) => Promise<void>;
 }
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -70,7 +71,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           }
           return {
             ...prev,
-            messages: [...prev.messages, { ...data, role: 'assistant', content: data.content, _id: `temp-${data.tempId}`, conversationId: data.conversationId, userId: '', status: 'sent', createdAt: new Date().toISOString() }],
+            messages: [...prev.messages, { ...data, role: 'assistant', content: data.content, _id: `temp-${data.tempId}`, conversationId: data.conversationId, userId: '', status: 'sent', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }],
           };
         });
       }
@@ -350,6 +351,25 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, error: null }));
   }, []);
 
+  const copyToClipboard = useCallback(async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (error) {
+      console.error('Failed to copy:', error);
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      document.execCommand('copy');
+      textArea.remove();
+    }
+  }, []);
+
   return (
     <ChatContext.Provider
       value={{
@@ -367,6 +387,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         addFeedback,
         loadMoreMessages,
         clearError,
+        copyToClipboard,
       }}
     >
       {children}

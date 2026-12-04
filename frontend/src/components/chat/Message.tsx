@@ -72,6 +72,10 @@ export function MessageComponent({ message, isStreaming }: MessageProps) {
                 code: ({ children, ...props }) => {
                   const codeProps = props as React.HTMLAttributes<HTMLElement>;
                   const className = codeProps.className || '';
+                  const isInline = !className.startsWith('language-');
+                  if (isInline) {
+                    return <code className="code-inline">{children}</code>;
+                  }
                   const language = className.replace('language-', '');
                   return (
                     <pre className={cn('code-block', className)}>
@@ -81,9 +85,6 @@ export function MessageComponent({ message, isStreaming }: MessageProps) {
                     </pre>
                   );
                 },
-                inlineCode: ({ children }) => (
-                  <code className="code-inline">{children}</code>
-                ),
               }}
             >
               {message.content}

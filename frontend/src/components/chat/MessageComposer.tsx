@@ -6,12 +6,17 @@ import { cn } from '@/lib/utils';
 import { useChat } from '@/context/ChatContext';
 import { Button } from '@/components/ui';
 
+export interface MessageComposerRef {
+  focus: () => void;
+  clear: () => void;
+}
+
 interface MessageComposerProps {
   disabled?: boolean;
   onSend?: () => void;
 }
 
-export const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
+export const MessageComposer = forwardRef<MessageComposerRef, MessageComposerProps>(
   ({ disabled, onSend }, ref) => {
     const { sendMessage, stopGeneration, isStreaming } = useChat();
     const [content, setContent] = useState('');

@@ -78,7 +78,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-primary text-white hover:bg-primary-hover focus:ring-primary;
+    @apply btn bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500;
   }
 
   .btn-secondary {
@@ -94,7 +94,7 @@ body {
   }
 
   .input {
-    @apply w-full px-4 py-2.5 rounded-lg border border-border bg-surface text-foreground placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+    @apply w-full px-4 py-2.5 rounded-lg border border-border bg-surface text-foreground placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
   }
 
   .card {
@@ -106,7 +106,7 @@ body {
   }
 
   .sidebar-link-active {
-    @apply bg-primary/10 text-primary border-l-2 border-primary;
+    @apply bg-primary-500/10 text-primary-500 border-l-2 border-primary-500;
   }
 }
 
@@ -115,7 +115,7 @@ body {
 }
 
 .message-user {
-  @apply message-bubble bg-primary text-white rounded-br-md;
+  @apply message-bubble bg-primary-500 text-white rounded-br-md;
 }
 
 .message-assistant {

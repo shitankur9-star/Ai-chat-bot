@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/context/ChatContext';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Button, Input, Card, CardHeader, CardContent } from '@/components/ui';
-import { User, Mail, Lock, Sun, Moon, Monitor, Bell, Palette, Save, Loader2 } from 'lucide-react';
+import { User, Mail, Lock, Sun, Moon, Monitor, Bell, Palette, Save, Loader2, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
