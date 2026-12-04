@@ -1,261 +1,393 @@
-# 🤖 AI-Powered Real-Time Chatbot Application
+# AI Chat Bot
 
-> **Full-Stack Internship Project** built strictly following the project specification roadmap and architecture.
-> Integrates **Next.js**, **Tailwind CSS**, **Node.js**, **Express.js**, **Socket.io**, and **MongoDB**, featuring live streaming AI responses, user authentication, chat history, personalization, response rating, and an admin analytics dashboard.
+A modern, full-stack AI-powered chatbot platform built with Next.js, Express, MongoDB, and OpenAI. Features real-time streaming responses, conversation history, user authentication, and a beautiful responsive UI.
 
----
+## 🚀 Features
 
-## 🌟 Key Features
+### Core Features
+- **Real-time AI Chat** - Streaming responses powered by OpenAI GPT models
+- **Conversation Management** - Create, rename, delete, and search conversations
+- **User Authentication** - Secure JWT-based auth with registration, login, and password management
+- **Message Feedback** - Thumbs up/down ratings for AI responses
+- **Regenerate Responses** - Get alternative answers instantly
+- **Stop Generation** - Halt AI response mid-stream
 
-### 1️⃣ User Authentication
-- Complete sign-up and sign-in flow secured with **JWT (JSON Web Tokens)** and **bcryptjs** password hashing.
-- Role-Based Access Control (**User** and **Admin**).
-- Session persistence in local storage with automatic token verification and expiration handling.
+### UI/UX
+- **Dark/Light/System Themes** - With persistence and system preference detection
+- **Responsive Design** - Works on desktop, tablet, and mobile
+- **Collapsible Sidebar** - Conversation history with search and date grouping
+- **Markdown Support** - Syntax highlighting for code blocks
+- **Typing Indicators** - Visual feedback during AI generation
+- **Toast Notifications** - User-friendly feedback messages
 
-### 2️⃣ Modern ChatGPT-Style Chat Interface
-- Sleek, responsive layout designed with **Tailwind CSS** (collapsible mobile sidebar, glassmorphic elements, modern gradients).
-- Full **Markdown rendering** support for AI responses using `react-markdown` and `remark-gfm` (bold text, bullet lists, blockquotes, styled HTML tables).
-- Syntax-highlighted code blocks with **one-click "Copy Code"** and language indicator.
+### Technical
+- **Socket.IO Real-time** - WebSocket communication for streaming
+- **MongoDB Atlas** - Cloud database with proper indexing
+- **Rate Limiting** - API protection against abuse
+- **Security Headers** - Helmet.js for HTTP security
+- **Input Validation** - Comprehensive server-side validation
+- **Error Handling** - Centralized error management
 
-### 3️⃣ AI-Powered Responses
-- Integrates with **OpenAI's GPT API** (`gpt-4o-mini` / `gpt-3.5-turbo`) with conversational context windowing.
-- Includes a **Smart Local Conversational Engine Fallback**: if an OpenAI API key is not configured, the app runs smoothly in offline demo mode with zero crashes or errors!
+### Admin Dashboard
+- **Analytics Overview** - Users, conversations, messages, feedback stats
+- **Daily Charts** - User registrations and conversations over 7 days
+- **Feedback Distribution** - Positive/negative response ratios
 
-### 4️⃣ Persistent Chat History
-- Conversations and individual messages stored in **MongoDB** via **Mongoose**.
-- Seamless database repository: supports live **MongoDB Atlas** or local MongoDB, plus an automatic in-memory fallback for immediate testing without local database setup.
-- Conversation features: create new chats, switch between past conversations, rename chat titles, and delete chats.
+## 🛠 Tech Stack
 
-### 5️⃣ Real-Time Chat via WebSockets (Socket.io)
-- Live bidirectional communication over WebSockets — **no page refreshes needed**.
-- **Live token-by-token streaming**: responses stream onto the screen in real-time.
-- Animated typing indicator (`AI is thinking...`).
-- Full REST API fallback (`/api/chat/message`) if WebSocket is disconnected.
+### Frontend
+- **Next.js 14** (App Router, TypeScript)
+- **React 18** with Hooks
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- **Lucide React** for icons
+- **Zustand** for state management
+- **Socket.IO Client** for real-time
+- **React Markdown** with GFM and syntax highlighting
+- **React Hot Toast** for notifications
+- **Axios** for HTTP requests
 
-### 6️⃣ User Personalization
-- **Chatbot Customization**: rename the assistant (e.g. *Nova AI*, *Aura*, *DevBot*).
-- **Communication Tone Presets**: Casual, Professional, Creative, Coding Expert, or Concise.
-- **Theme Mode**: Dark Mode and Light Mode switching with system preference detection.
-- **Custom System Instructions**: inject custom personality rules.
-- **Rating & Feedback**: 1–5 star ratings, feedback tags (*Helpful*, *Accurate*, *Confusing*, *Incorrect*), and qualitative comments.
+### Backend
+- **Node.js** with Express.js
+- **MongoDB** with Mongoose ODM
+- **Socket.IO** for WebSocket communication
+- **JWT** for authentication
+- **bcryptjs** for password hashing
+- **OpenAI SDK** for AI integration
+- **Helmet** for security headers
+- **express-rate-limit** for rate limiting
+- **express-validator** for input validation
 
-### 7️⃣ Admin Panel & Analytics Dashboard (`/admin`)
-- Accessible to administrators for monitoring system telemetry.
-- **Key Metric Cards**: Total Users, Total Conversations, Total Messages, and Average AI Satisfaction Rating.
-- **System Health Diagnostics**: Database connection status, active AI provider, process uptime, and environment.
-- **Feedback Audit Table**: review user ratings, tags, comments, and the associated AI response snippet.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| **Frontend Framework** | **Next.js 14** (React 18) | SSR, SSG, and client routing |
-| **UI Styling** | **Tailwind CSS** | Sleek responsive styling & dark mode |
-| **Icons** | **Lucide React** | Modern vector icon set |
-| **Backend Runtime** | **Node.js** (v18+) | Server-side JavaScript runtime |
-| **API Framework** | **Express.js** | Modular REST API routing and middleware |
-| **Real-Time Layer** | **Socket.io** | Bidirectional WebSocket communication |
-| **Database** | **MongoDB / Mongoose** | Document store for users, chats, & feedback |
-| **Security** | **JWT, BCrypt, Helmet, Rate-Limit** | Authentication, password encryption, brute-force protection |
-| **AI Integration** | **OpenAI API** | GPT-4o-mini conversational intelligence |
-
----
-
-## 📂 Project Architecture
+## 📁 Project Structure
 
 ```
-chatbot-app/
-├── frontend/                     # Next.js Frontend Application
-│   ├── pages/                    # Next.js Pages (Pages Router)
-│   │   ├── _app.js               # Application wrapper with Auth & Theme Providers
-│   │   ├── _document.js          # HTML structure & Inter font
-│   │   ├── index.js              # Main Chat Interface (real-time streaming & history)
-│   │   ├── login.js              # Sign in page with 1-click Demo credentials
-│   │   ├── signup.js             # User registration page
-│   │   ├── settings.js           # Personalization settings page
-│   │   └── admin.js              # Admin analytics & telemetry dashboard
-│   ├── components/               # Modular UI Components
-│   │   ├── Header.js             # Top navigation & status bar
-│   │   ├── Sidebar.js            # Collapsible chat history sidebar
-│   │   ├── ChatArea.js           # Message list & prompt starters
-│   │   ├── MessageItem.js        # Message bubble, markdown, code copy & reactions
-│   │   ├── ChatInput.js          # Auto-growing input & send actions
-│   │   ├── FeedbackModal.js      # Star rating and feedback modal
-│   │   ├── SettingsModal.js      # Quick personality & tone modal
-│   │   └── ProtectedRoute.js     # Auth & Admin route guard
-│   ├── services/                 # API (Axios) & Socket.io client handlers
-│   ├── styles/                   # Tailwind CSS global styles
-│   └── utils/                    # Helper functions & constants
-│
-├── backend/                      # Node.js + Express.js Backend
-│   ├── config/                   # Config and Mongoose DB connection
-│   ├── controllers/              # Business logic (auth, chat, feedback, admin)
-│   ├── middleware/               # Auth (JWT), rate limiting, error handler
-│   ├── models/                   # Mongoose schemas (User, Conversation, Message, Feedback)
-│   ├── routes/                   # Express REST endpoints
-│   ├── services/                 # AI service (OpenAI + Smart engine) & Socket service
-│   ├── tests/                    # Automated integration test suite
-│   └── server.js                 # HTTP server + Express + Socket.io entry point
-│
-├── docs/                         # Documentation Assets
-│   ├── API_DOCUMENTATION.md      # Full REST API endpoints & payload specifications
-│   ├── ARCHITECTURE.md           # Sequence diagram & MongoDB schema diagram
-│   └── POSTMAN_COLLECTION.json   # Ready-to-import Postman / Insomnia collection
-├── docker-compose.yml            # Docker container orchestration
-└── README.md                     # Project overview & guide
+AI-CHAT-BOT/
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── chat/           # Chat pages
+│   │   │   ├── login/          # Login page
+│   │   │   ├── register/       # Registration page
+│   │   │   ├── settings/       # Settings page
+│   │   │   ├── admin/          # Admin dashboard
+│   │   │   ├── layout.tsx      # Root layout
+│   │   │   ├── page.tsx        # Landing page
+│   │   │   ├── providers.tsx   # Context providers
+│   │   │   └── globals.css     # Global styles
+│   │   ├── components/
+│   │   │   ├── layout/         # Sidebar, Header, MainLayout
+│   │   │   ├── chat/           # Message, MessageComposer, ChatArea
+│   │   │   ├── ui/             # Button, Input, Card
+│   │   │   ├── auth/           # Auth components
+│   │   │   └── settings/       # Settings components
+│   │   ├── context/
+│   │   │   ├── AuthContext.tsx # Authentication state
+│   │   │   └── ChatContext.tsx # Chat state
+│   │   ├── hooks/
+│   │   │   └── useSocket.ts    # Socket.IO hook
+│   │   ├── services/
+│   │   │   └── api.ts          # Axios instance & API calls
+│   │   ├── lib/
+│   │   │   └── utils.ts        # Utility functions
+│   │   └── types/
+│   │       └── index.ts        # TypeScript types
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── next.config.mjs
+│   ├── tailwind.config.ts
+│   ├── postcss.config.js
+│   └── .env.example
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── index.js        # Configuration
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── conversationController.js
+│   │   │   └── messageController.js
+│   │   ├── middleware/
+│   │   │   ├── auth.js         # JWT authentication
+│   │   │   ├── validation.js   # Input validation
+│   │   │   └── errorHandler.js # Error handling
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Conversation.js
+│   │   │   ├── Message.js
+│   │   │   └── Feedback.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── conversationRoutes.js
+│   │   │   ├── messageRoutes.js
+│   │   │   └── adminRoutes.js
+│   │   ├── services/
+│   │   │   └── aiService.js    # OpenAI integration
+│   │   ├── sockets/
+│   │   │   └── chatSocket.js   # Socket.IO handlers
+│   │   └── server.js           # Entry point
+│   ├── package.json
+│   └── .env.example
+├── .gitignore
+└── README.md
 ```
 
----
+## ⚙️ Prerequisites
 
-## 🚀 Quick Start Guide
+- **Node.js** 18+ 
+- **MongoDB Atlas** account (or local MongoDB)
+- **OpenAI API** key
+- **Git**
 
-### Prerequisites
-- **Node.js** (v18 or higher)
-- **npm** (v9 or higher)
-- Optional: MongoDB running locally or MongoDB Atlas connection string (an embedded in-memory fallback will activate automatically if MongoDB is not present).
+## 🔧 Installation
 
----
+### 1. Clone the Repository
 
-### Step 1: Start the Backend Server
+```bash
+git clone <your-repo-url>
+cd AI-CHAT-BOT
+```
+
+### 2. Backend Setup
 
 ```bash
 cd backend
+
+# Install dependencies
 npm install
-npm run dev
-# or: node server.js
+
+# Copy environment file
+cp .env.example .env
+
+# Edit .env with your configuration
+# Required: MONGODB_URI, JWT_SECRET, OPENAI_API_KEY
 ```
 
-The backend server starts on **http://localhost:5000**.
-- REST API: `http://localhost:5000/api`
-- Socket.io: `ws://localhost:5000`
-
----
-
-### Step 2: Start the Frontend Application
-
-In a new terminal window:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open your browser and navigate to:
-```
-http://localhost:3000
-```
-
----
-
-### Step 3: Test Accounts (Instant Demo Login)
-
-You can sign up for a new account, or use the pre-configured demo account right on the login screen:
-
-| Role | Email | Password | Access |
-|---|---|---|---|
-| **Admin** | `admin@example.com` | `admin123` | Full Access + Admin Analytics (`/admin`) |
-| **New User** | *(Register in UI)* | *(Any >= 6 chars)* | Full Chat, Personalization & Rating |
-
----
-
-## 🧪 Running Automated Tests
-
-An automated test suite is included in `backend/tests/api.test.js` validating the full conversation lifecycle (Health, Register, Login, Auth Guard, Create Chat, Send Message, Chat History, Feedback Rating, and Admin Analytics):
-
-```bash
-cd backend
-npm test
-```
-
-Expected output:
-```
-=============================================
-🧪 Starting Chatbot API Automated Test Suite
-=============================================
-▶ Test 1: GET /api/health -> ✔ Health check passed!
-▶ Test 2: POST /api/auth/register -> ✔ User registration successful! JWT token issued.
-▶ Test 3: POST /api/auth/login -> ✔ Login successful! Credentials verified.
-▶ Test 4: GET /api/auth/me -> ✔ Profile fetched securely with JWT.
-▶ Test 5: POST /api/chat/conversations -> ✔ Conversation created.
-▶ Test 6: POST /api/chat/message -> ✔ AI response generated.
-▶ Test 7: GET /api/chat/conversations/:id -> ✔ Chat history retrieved.
-▶ Test 8: POST /api/feedback -> ✔ 5-star feedback submitted and logged.
-▶ Test 9: Admin Login & Analytics -> ✔ Admin analytics overview fetched.
-=============================================
-🎉 ALL 9 AUTOMATED BACKEND TESTS PASSED 100%!
-=============================================
-```
-
----
-
-## ⚙️ Environment Variables
-
-### Backend (`backend/.env`)
-
+**Backend `.env` configuration:**
 ```env
 PORT=5000
 NODE_ENV=development
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/ai-chat-bot?retryWrites=true&w=majority
+JWT_SECRET=your-super-secret-jwt-key-min-32-chars
+JWT_EXPIRES_IN=7d
+OPENAI_API_KEY=sk-your-openai-api-key
 CLIENT_URL=http://localhost:3000
-MONGODB_URI=mongodb://127.0.0.1:27017/ai_chatbot
-JWT_SECRET=your_super_secret_jwt_key
-OPENAI_API_KEY=your_openai_api_key_here # (Optional: app falls back to local AI engine if empty)
-OPENAI_MODEL=gpt-4o-mini
 RATE_LIMIT_WINDOW_MS=900000
-RATE_LIMIT_MAX=100
+RATE_LIMIT_MAX_REQUESTS=100
 ```
 
-### Frontend (`frontend/.env.local`)
+### 3. Frontend Setup
 
+```bash
+cd ../frontend
+
+# Install dependencies
+npm install
+
+# Copy environment file
+cp .env.example .env.local
+```
+
+**Frontend `.env.local` configuration:**
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 NEXT_PUBLIC_SOCKET_URL=http://localhost:5000
 ```
 
----
+## 🏃 Running Locally
 
-## 🐳 Running with Docker Compose
+### Development Mode
 
-To spin up the entire application (MongoDB + Backend + Frontend) in one command:
-
+**Terminal 1 - Backend:**
 ```bash
-docker-compose up --build
+cd backend
+npm run dev
+# Server runs on http://localhost:5000
 ```
 
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:5000`
-- MongoDB: `localhost:27017`
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+npm run dev
+# App runs on http://localhost:3000
+```
 
----
+### Production Build
 
-## 📅 14-Day Internship Roadmap Implementation
+**Backend:**
+```bash
+cd backend
+npm start
+```
 
-- **Day 1: Project Setup & Architecture**: Modular Next.js & Express monorepo created.
-- **Day 2: Database Design & Backend Setup**: Mongoose schemas for User, Conversation, Message, Feedback with JWT auth.
-- **Day 3: AI Integration**: OpenAI GPT integration with prompt engineering and conversational context.
-- **Day 4: Frontend UI**: Tailwind CSS responsive ChatGPT layout with collapsible sidebar and dark mode.
-- **Day 5: Enhancing Chat Experience**: Typing indicator, auto-scroll, markdown formatting, copy-code button.
-- **Day 6: Error Handling & Optimization**: Centralized error middleware, rate limiting, and defensive validation.
-- **Day 7: Testing & Refinement**: 9-step automated API test suite passing 100%.
-- **Day 8: Real-Time Chat (WebSockets)**: Socket.io bidirectional connection with real-time token streaming.
-- **Day 9: Personalization Features**: Custom bot name, Dark/Light theme, 5 tone presets, response rating.
-- **Day 10: Security & Performance**: BCrypt password hashing, JWT Bearer tokens, Helmet headers, CORS.
-- **Day 11: Admin Panel & Analytics**: Live dashboard with metrics, system diagnostics, and feedback logs.
-- **Day 12: Cross-Browser & Responsiveness**: Mobile drawer, tablet grid, and desktop multi-pane views.
-- **Day 13: Deployment Readiness**: Dockerfile, docker-compose.yml, and environment templates.
-- **Day 14: Documentation**: Full API documentation, architecture diagrams, and Postman collection.
+**Frontend:**
+```bash
+cd frontend
+npm run build
+npm start
+```
 
----
+## 🔑 API Keys Setup
 
-## 🔮 Future Enhancements
-- 🌐 **Multilingual Support**: Real-time language translation for international queries.
-- 🎙️ **Voice Interaction**: Speech-to-Text (STT) input and Text-to-Speech (TTS) audio playback.
-- 📅 **Calendar & Tool Integration**: Function calling to query Google Calendar and search tools.
-- 🧠 **Custom Fine-Tuning**: Support for Retrieval Augmented Generation (RAG) on custom PDF documents.
+### MongoDB Atlas
+1. Create a free account at [MongoDB Atlas](https://www.mongodb.com/atlas)
+2. Create a new cluster (free tier available)
+3. Create a database user with read/write permissions
+4. Whitelist your IP address (or use 0.0.0.0/0 for all)
+5. Get connection string: `mongodb+srv://user:pass@cluster.mongodb.net/dbname`
 
----
+### OpenAI API
+1. Create account at [OpenAI Platform](https://platform.openai.com)
+2. Generate API key from API Keys section
+3. Add billing information for usage
+4. Key format: `sk-...`
+
+## 📚 API Documentation
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login user |
+| POST | `/api/auth/logout` | Logout user |
+| GET | `/api/auth/me` | Get current user |
+| PATCH | `/api/auth/profile` | Update profile |
+| PATCH | `/api/auth/password` | Change password |
+
+### Conversations
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/conversations` | Create conversation |
+| GET | `/api/conversations` | List conversations (paginated) |
+| GET | `/api/conversations/:id` | Get conversation |
+| PATCH | `/api/conversations/:id` | Update conversation |
+| DELETE | `/api/conversations/:id` | Delete conversation |
+| DELETE | `/api/conversations` | Delete all conversations |
+| GET | `/api/conversations/search` | Search conversations |
+
+### Messages
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/conversations/:id/messages` | Send message |
+| GET | `/api/conversations/:id/messages` | Get messages (paginated) |
+| POST | `/api/messages/:id/regenerate` | Regenerate response |
+| POST | `/api/messages/:id/feedback` | Add feedback |
+| POST | `/api/messages/:id/stop` | Stop generation |
+
+### Admin (Requires Admin Role)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/admin/analytics` | Get analytics |
+| GET | `/api/admin/users` | List users |
+
+## 🌐 Deployment
+
+### Backend (Render)
+1. Create new Web Service on Render
+2. Connect GitHub repository
+3. Build Command: `npm install`
+4. Start Command: `npm start`
+5. Add environment variables from `.env`
+6. Set `NODE_ENV=production`
+
+### Frontend (Vercel)
+1. Import project on Vercel
+2. Set root directory to `frontend`
+3. Add environment variables:
+   - `NEXT_PUBLIC_API_URL` = Your Render backend URL + `/api`
+   - `NEXT_PUBLIC_SOCKET_URL` = Your Render backend URL
+4. Deploy
+
+### Database (MongoDB Atlas)
+- Already configured via connection string
+- Ensure IP whitelist includes Render/Vercel IPs (or use 0.0.0.0/0)
+
+### CORS Configuration
+Update backend `CLIENT_URL` to your Vercel deployment URL:
+```env
+CLIENT_URL=https://your-app.vercel.app
+```
+
+## 🧪 Testing
+
+### Manual Testing Checklist
+
+**Authentication:**
+- [ ] Register new account
+- [ ] Reject duplicate email
+- [ ] Login with correct credentials
+- [ ] Reject incorrect credentials
+- [ ] Protected routes redirect to login
+- [ ] Logout clears session
+
+**Chat:**
+- [ ] Start new conversation
+- [ ] Send message
+- [ ] Receive streaming AI response
+- [ ] Stop generation mid-stream
+- [ ] Regenerate response
+- [ ] Continue existing conversation
+- [ ] Messages persist after reload
+
+**Database:**
+- [ ] Users created in MongoDB
+- [ ] Conversations saved with ownership
+- [ ] Messages linked to conversations
+- [ ] Users only see own data
+- [ ] Deletion cascades properly
+
+**UI:**
+- [ ] Desktop responsive (1024px+)
+- [ ] Tablet responsive (768px-1024px)
+- [ ] Mobile responsive (<768px)
+- [ ] Dark/Light/System themes work
+- [ ] Loading states display
+- [ ] Error states handled
+- [ ] Empty states shown
+
+## 🔒 Security Considerations
+
+- Passwords hashed with bcrypt (12 rounds)
+- JWT tokens with 7-day expiry
+- HTTP-only cookies for token storage
+- Rate limiting on all API endpoints
+- Helmet.js security headers
+- CORS restricted to frontend domain
+- Input validation on all endpoints
+- MongoDB query injection prevention
+- No secrets in frontend code
+- Environment variables for all credentials
+
+## 🚧 Future Enhancements
+
+See [ROADMAP.md](ROADMAP.md) for planned features:
+- Voice input/output
+- File upload and analysis
+- Multiple AI model providers
+- Custom AI assistants
+- Conversation export
+- Team workspaces
+- Plugin system
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open Pull Request
 
 ## 📄 License
-This project is developed as an Internship Capstone Project and is licensed under the MIT License.
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## 🙏 Acknowledgments
+
+- [OpenAI](https://openai.com) for GPT models
+- [Next.js](https://nextjs.org) team
+- [Tailwind CSS](https://tailwindcss.com) team
+- [MongoDB](https://mongodb.com) for Atlas
+- [Vercel](https://vercel.com) for hosting
+- [Render](https://render.com) for backend hosting
+
+---
+
+**Built with ❤️ for developers who want a production-ready AI chat platform.**

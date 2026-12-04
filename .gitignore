@@ -1,45 +1,49 @@
-# Dependencies (Heavy directories - never push to GitHub)
-node_modules/
-*/node_modules/
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage
+
+# Next.js
+.next/
+out/
+build
+
+# Production
+dist
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-# Next.js Build Outputs & Cache (Very large binary files)
-.next/
-*/.next/
-out/
-*/out/
-build/
-*/build/
-dist/
-*/dist/
-.cache/
-
-# Environment Variables (Secrets)
+# Local env files
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-backend/.env
-frontend/.env.local
-*.env
 
-# Operating System & IDE files
-.DS_Store
-Thumbs.db
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE
+.idea
+.vscode
 *.swp
 *.swo
-.vscode/
-.idea/
 
-# Logs
-logs/
-*.log
-
-# Diagnostic & test coverage
-coverage/
-.nyc_output/
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
